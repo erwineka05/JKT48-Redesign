@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Member - JKT48 Official Website</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section id="member-detail">
+            <div class="container">
+                <div id="profile-content">
+                    <p>Memuat profil member...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <div id="footer-placeholder"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const memberId = params.get('id');
+
+            const profileContent = document.getElementById('profile-content');
+
+            if (memberId && membersData[memberId]) {
+                const member = membersData[memberId];
+                document.title = `Profil ${member.namaLengkap} - JKT48 Website`;
+
+                profileContent.innerHTML = `
+                    <div class="profile-container">
+                        <div class="profile-image">
+                            <img src="${member.gambarProfil}" alt="${member.namaLengkap}">
+                        </div>
+                        <div class="profile-info">
+                            <h1>${member.namaLengkap}</h1>
+                            <p class="jiko">"${member.jiko}"</p>
+                            
+                            <ul class="bio-details">
+                                <li><strong>Nama Panggilan</strong> <span>${member.panggilan}</span></li>
+                                <li><strong>Tanggal Lahir</strong> <span>${member.tanggalLahir}</span></li>
+                                <li><strong>Golongan Darah</strong> <span>${member.golDarah}</span></li>
+                                <li><strong>Zodiak</strong> <span>${member.zodiak}</span></li>
+                                <li><strong>Tinggi Badan</strong> <span>${member.tinggi}</span></li>
+                                <li><strong>Generasi</strong> <span>${member.generasi}</span></li>
+                            </ul>
+
+                            <div class="social-links">
+                                <h3>Ikuti ${member.panggilan}</h3>
+                                <a href="${member.social.instagram}" aria-label="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                                <a href="${member.social.twitter}" aria-label="Twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+                                <a href="${member.social.tiktok}" aria-label="TikTok" target="_blank"><i class="fab fa-tiktok"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="photo-gallery">
+                        <h2>Galeri Foto</h2>
+                        <div class="gallery-grid">
+                            ${member.gambarGaleri.map(foto => `<img src="${foto}" alt="Galeri foto ${member.panggilan}">`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                profileContent.innerHTML = '<h1>Member tidak ditemukan.</h1><p>Silakan kembali ke <a href="profil-member.html">halaman profil member</a>.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
