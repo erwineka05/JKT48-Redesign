@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Rilisan - JKT48 Website</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section id="release-detail">
+            <div class="container" id="release-content">
+                <p>Memuat detail rilisan...</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="js/discography-data.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const releaseId = params.get('id');
+            const contentContainer = document.getElementById('release-content');
+
+            if (releaseId && discographyData[releaseId]) {
+                const item = discographyData[releaseId];
+                document.title = `${item.title} - JKT48 Diskografi`;
+
+                contentContainer.innerHTML = `
+                    <div class="profile-container">
+                        <div class="profile-image">
+                            <img src="${item.cover}" alt="${item.title}">
+                        </div>
+                        <div class="profile-info">
+                            <h1>${item.title}</h1>
+                            <p class="release-date">${item.type} • Dirilis pada ${item.releaseDate}</p>
+                            
+                            <div class="streaming-buttons">
+                                <a href="${item.links.spotify}" class="btn-spotify" target="_blank"><i class="fab fa-spotify"></i> Spotify</a>
+                                <a href="${item.links.apple}" class="btn-apple" target="_blank"><i class="fab fa-apple"></i> Apple Music</a>
+                                <a href="${item.links.youtube}" class="btn-youtube" target="_blank"><i class="fab fa-youtube"></i> YouTube Music</a>
+                            </div>
+                            <a href="${item.links.mv}" class="btn" target="_blank">Tonton Video Musik</a>
+                            
+
+                            <div class="tracklist">
+                                <h2>Daftar Lagu</h2>
+                                <ol>
+                                    ${item.tracklist.map(song => `<li>${song}</li>`).join('')}
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                contentContainer.innerHTML = '<h1>Rilisan tidak ditemukan.</h1>';
+            }
+        });
+    </script>
+</body>
+</html>

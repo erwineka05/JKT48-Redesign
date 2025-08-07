@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diskografi - JKT48 Official Website</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Diskografi</h1>
+            </div>
+        </section>
+
+        <section id="discography-gallery">
+            <div class="container">
+                <div class="filter-bar">
+                    <button class="filter-btn active">Semua</button>
+                    <button class="filter-btn">Album</button>
+                    <button class="filter-btn">Single</button>
+                </div>
+
+                <div class="release-grid" id="release-grid-container">
+                    </div>
+            </div>
+        </section>
+    </main>
+        
+    <div id="footer-placeholder"></div>
+
+    <script src="js/discography-data.js"></script>
+    <script src="js/script.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('release-grid-container');
+            let contentHTML = '';
+
+            // Loop melalui setiap item di discographyData
+            for (const id in discographyData) {
+                const item = discographyData[id];
+                contentHTML += `
+                    <a href="detail-rilisan.html?id=${id}" class="release-card">
+                        <img src="${item.cover}" alt="Cover ${item.title}">
+                        <div class="release-info">
+                            <h3>${item.title}</h3>
+                            <p>${item.type}</p>
+                            <span>${item.releaseDate}</span>
+                        </div>
+                    </a>
+                `;
+            }
+
+            // Masukkan semua kartu yang sudah dibuat ke dalam wadah
+            container.innerHTML = contentHTML;
+        });
+    </script>
+</body>
+</html>
