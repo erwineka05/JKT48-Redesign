@@ -186,9 +186,9 @@ section {
     background-color: #bc002d;
 }
 
-/* PENTING: Aturan untuk memberi ruang di bawah header */
+
 main {
-    padding-top: 80px; /* Sesuaikan angka ini dengan tinggi header Anda */
+    padding-top: 80px; 
 }
 
 /* ==========================================================================
@@ -232,7 +232,7 @@ main {
     opacity: 1;
 }
 
-.slide::after { /* Overlay */
+.slide::after { 
     content: '';
     position: absolute;
     top: 0;
@@ -737,10 +737,9 @@ main {
 
 @media (max-width: 768px) {
     .main-nav {
-        display: none; /* Needs JS for hamburger menu */
+        display: none; 
     }
     .nav-and-user-area {
-        /* Memastikan area user tetap terlihat meski nav disembunyikan */
         justify-content: flex-end;
         flex-grow: 1;
     }
